@@ -6,223 +6,209 @@
 <title>Premium Furniture | Delivery List</title>
 
 <style>
-    :root {
-        --primary-gold: #d4af37;
-        --dark-bg: #0a0a0a;
-        --card-bg: #1a1a1a;
-        --text-light: #f4f4f4;
-    }
+:root {
+    --gold: #d4af37;
+    --bg: #0a0a0a;
+    --card: #1a1a1a;
+    --text: #f4f4f4;
+}
 
-    body {
-        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        background-color: var(--dark-bg);
-        color: var(--text-light);
-        margin: 0;
-        padding: 20px;
-        display: flex;
-        justify-content: center;
-    }
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
 
-    /* MAIN CONTAINER */
-    .main-card {
-        width: 100%;
-        max-width: 450px;
-        background: var(--card-bg);
-        border-radius: 20px;
-        position: relative;
-        padding: 2px; /* For the gradient border effect */
-        overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    }
+.main-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2px;
+    position: relative;
+    overflow: hidden;
+}
 
-    /* ANIMATED BORDER */
-    .main-card::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: conic-gradient(transparent, var(--primary-gold), transparent, var(--primary-gold));
-        animation: rotate 4s linear infinite;
-    }
+.main-card::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: conic-gradient(transparent, var(--gold), transparent, var(--gold));
+    animation: spin 5s linear infinite;
+}
 
-    @keyframes rotate {
-        100% { transform: rotate(360deg); }
-    }
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
 
-    .inner-content {
-        background: var(--card-bg);
-        border-radius: 18px;
-        padding: 25px;
-        position: relative;
-        z-index: 1;
-    }
+.inner {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
 
-    /* HEADER SECTION */
-    .header {
-        text-align: center;
-        border-bottom: 1px solid #333;
-        padding-bottom: 20px;
-        margin-bottom: 20px;
-    }
+.header {
+    text-align: center;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
 
-    .brand-name {
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        color: var(--primary-gold);
-        margin: 0;
-        text-transform: uppercase;
-    }
+.brand {
+    color: var(--gold);
+    font-size: 26px;
+    font-weight: bold;
+}
 
-    .sub-brand {
-        font-size: 14px;
-        color: #aaa;
-        letter-spacing: 3px;
-        margin-top: 5px;
-    }
+.sub {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
 
-    /* INFO SECTION */
-    .info-box {
-        background: rgba(212, 175, 55, 0.05);
-        border-left: 3px solid var(--primary-gold);
-        padding: 15px;
-        margin-bottom: 20px;
-        font-size: 14px;
-        line-height: 1.6;
-    }
+.info {
+    margin: 15px 0;
+    padding: 12px;
+    border-left: 3px solid var(--gold);
+    background: rgba(212,175,55,0.05);
+    font-size: 13px;
+}
 
-    .info-box strong {
-        color: var(--primary-gold);
-        display: block;
-        margin-bottom: 5px;
-        text-transform: uppercase;
-        font-size: 12px;
-    }
+.dt {
+    text-align: center;
+    font-size: 11px;
+    color: var(--gold);
+    margin: 10px 0;
+}
 
-    /* CUSTOMER LIST */
-    .client-list {
-        max-height: 350px;
-        overflow-y: auto;
-        margin: 20px 0;
-        padding-right: 5px;
-    }
+.list {
+    max-height: 360px;
+    overflow-y: auto;
+}
 
-    /* Custom Scrollbar */
-    .client-list::-webkit-scrollbar { width: 4px; }
-    .client-list::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 10px; }
+.item {
+    background: #252525;
+    padding: 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid #333;
+    opacity: 0;
+    animation: fade 0.5s forwards;
+}
 
-    .client-item {
-        background: #252525;
-        margin-bottom: 8px;
-        padding: 12px 15px;
-        border-radius: 8px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        transition: transform 0.2s;
-        border: 1px solid #333;
-        animation: fadeIn 0.5s ease forwards;
-        opacity: 0;
-    }
+@keyframes fade {
+    to { opacity: 1; transform: translateY(0); }
+}
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
+/* STATUS COLORS */
+.status {
+    font-size: 12px;
+    font-weight: bold;
+}
 
-    .status-badge {
-        color: #00ff99;
-        font-size: 12px;
-        font-weight: bold;
-    }
+.ready { color: #00ff99; }
+.pending { color: #ffaa00; }
+.delivered { color: #00ccff; }
 
-    /* DELIVERY STATUS */
-    .delivery-alert {
-        background: #b30000;
-        color: white;
-        text-align: center;
-        padding: 12px;
-        border-radius: 8px;
-        font-weight: bold;
-        font-size: 14px;
-        margin-top: 20px;
-        box-shadow: 0 4px 15px rgba(179, 0, 0, 0.3);
-    }
+.alert {
+    margin-top: 15px;
+    background: #b30000;
+    padding: 12px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
 
-    .footer {
-        text-align: center;
-        font-size: 12px;
-        color: #666;
-        margin-top: 20px;
-    }
-
-    .dt-stamp {
-        font-size: 11px;
-        color: var(--primary-gold);
-        margin-top: 10px;
-    }
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #777;
+    margin-top: 15px;
+}
 </style>
 </head>
+
 <body>
 
 <div class="main-card">
-    <div class="inner-content">
-        
-        <div class="header">
-            <h1 class="brand-name">Premium Furniture</h1>
-            <div class="sub-brand">WOOD & STYLE QUALITY</div>
-        </div>
+<div class="inner">
 
-        <div class="info-box">
-            <strong><i class="icon">📍</i> Address</strong>
-            386 Francis Baard St, Pretoria Central, Pretoria, 0002
-        </div>
+<div class="header">
+<div class="brand">Premium Furniture</div>
+<div class="sub">WOOD & STYLE QUALITY</div>
+</div>
 
-        <div class="info-box">
-            <strong><i class="icon">🚚</i> Delivery Information</strong>
-            Delivery is free throughout <b>Gauteng</b>.<br>
-            Outside Gauteng, a flat fee of <b>R450</b> applies.
-        </div>
+<div class="info">📍 386 Francis Baard St, Pretoria Central</div>
+<div class="info">🚚 Free delivery in Gauteng | R450 nationwide</div>
 
-        <div class="dt-stamp">
-            <span id="date"></span> | <span id="time"></span>
-        </div>
+<div class="dt">
+<span id="date"></span> | <span id="time"></span>
+</div>
 
-        <div class="client-list">
-            <div class="client-item" style="animation-delay: 0.1s"><span>Thandiwe</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.2s"><span>Nomsa</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.3s"><span>Zanele</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.4s"><span>Buhle</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.5s"><span>Ayanda</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.6s"><span>Lerato</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.7s"><span>Mpho</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.8s"><span>Naledi</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 0.9s"><span>Sarah</span> <span class="status-badge">READY ✔</span></div>
-            <div class="client-item" style="animation-delay: 1.0s"><span>Grace</span> <span class="status-badge">READY ✔</span></div>
-        </div>
+<div class="list" id="list"></div>
 
-        <div class="delivery-alert">
-            🚀 ORDERS DISPATCHED FOR TODAY
-        </div>
+<div class="alert">
+🚀 ORDERS IN PROGRESS TODAY
+</div>
 
-        <div class="footer">
-            Excellence in Craftsmanship Since 2010
-        </div>
+<div class="footer">
+Excellence in Craftsmanship Since 2010
+</div>
 
-    </div>
+</div>
 </div>
 
 <script>
-function updateDateTime() {
+const names = [
+"Thandiwe","Nomsa","Zanele","Buhle","Ayanda","Lerato","Mpho","Naledi","Sarah","Grace",
+"Precious","Faith","Hope","Joy","Patience","Nokuthula","Sibongile","Nandi","Lindiwe","Zodwa",
+"Amanda","Cynthia","Esther","Deborah","Ruth","Mavis","Queen","Gloria","Dineo","Tshegofatso",
+"Boitumelo","Kgomotso","Palesa","Refilwe","Mapaseka","Karabo","Onthatile","Keabetswe","neo","portia",
+"Jessica","Michelle","Ashley","Danielle","Chloe","Emma","zinhle","Isabella","Sophia","Mia"
+];
+
+const statuses = [
+    {text:"READY ✔", class:"ready"},
+    {text:"PENDING ⏳", class:"pending"},
+    {text:"DELIVERED ✅", class:"delivered"}
+];
+
+const list = document.getElementById("list");
+
+names.forEach((name, i) => {
+    const status = statuses[Math.floor(Math.random()*statuses.length)];
+
+    const div = document.createElement("div");
+    div.className = "item";
+    div.style.animationDelay = (i * 0.05) + "s";
+
+    div.innerHTML = `
+        <span>${name}</span>
+        <span class="status ${status.class}">${status.text}</span>
+    `;
+
+    list.appendChild(div);
+});
+
+function updateTime(){
     const now = new Date();
-    const options = { day: 'numeric', month: 'long', year: 'numeric' };
-    document.getElementById("date").innerHTML = now.toLocaleDateString('en-ZA', options);
-    document.getElementById("time").innerHTML = now.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById("date").innerHTML =
+        now.toLocaleDateString('en-ZA', {day:'numeric', month:'long', year:'numeric'});
+    document.getElementById("time").innerHTML =
+        now.toLocaleTimeString('en-ZA');
 }
-setInterval(updateDateTime, 1000);
-updateDateTime();
+
+setInterval(updateTime,1000);
+updateTime();
 </script>
 
 </body>
